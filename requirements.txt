@@ -1,0 +1,20 @@
+# Core (pinned to versions verified compatible with this codebase)
+torch==2.5.1
+transformers==4.46.3
+accelerate==1.1.1
+huggingface_hub==0.26.2
+datasets==3.1.0
+bitsandbytes==0.44.1
+vllm==0.6.4.post1
+# Analysis / reporting
+numpy>=1.26,<3
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+python-docx>=1.1
+PyYAML>=6.0
+# Profiling
+nvidia-ml-py>=12.535
+# Testing
+pytest>=8.0

@@ -1,0 +1,11 @@
+{
+  "method": "vllm",
+  "vllm_version": "0.6.4.post1",
+  "model_pair": "meta-llama/Llama-3.1-8B-Instruct | None",
+  "num_speculative_tokens": null,
+  "prompts": 40,
+  "total_new_tokens": 5120,
+  "wall_time_s": 1.6454754900000808,
+  "tokens_per_s": 3111.5626037065726,
+  "vllm_native_metrics": {}
+}

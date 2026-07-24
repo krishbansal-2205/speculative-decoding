@@ -1,0 +1,8 @@
+{
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "python": "3.12.11",
+  "numpy": "1.26.4",
+  "started_utc": "2026-07-07T09:15:10Z",
+  "note": "Algorithmic / distributional results only; no GPU wall-clock numbers were measured in this environment.",
+  "total_wall_s": 16.173826809000047
+}

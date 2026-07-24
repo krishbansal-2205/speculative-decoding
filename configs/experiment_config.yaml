@@ -1,0 +1,47 @@
+# Central experiment configuration.
+seed: 20260706
+
+prompts:
+  source: auto            # auto | builtin | dolly
+  n_per_category: 10
+  max_new_tokens: 128
+
+generation:
+  temperature: 0.8
+  top_p: 0.95
+  greedy_arm: true        # also run a greedy baseline arm
+
+speculative:
+  gammas: [2, 4, 6, 8, 12]
+  kv_modes: ["truncate", "recompute"]   # recompute arm only run at gamma=4
+  kv_comparison_gamma: 4
+  trials: 3
+  batch_sizes: [1]        # [1, 4] if batched decoding is enabled
+
+models:
+  # Auto-selected from the VRAM matrix in src/models.py; set force_pair to
+  # override, e.g. force_pair: [meta-llama/Llama-3.1-8B-Instruct, meta-llama/Llama-3.2-1B-Instruct]
+  force_pair: ["meta-llama/Llama-3.1-8B-Instruct", "meta-llama/Llama-3.2-1B-Instruct"]
+  dtype: auto             # auto -> bf16 if supported else fp16; 4bit/8bit fallback
+  revision: null          # optionally pin a HF revision/commit hash
+
+vllm:
+  enabled: true
+  num_speculative_tokens: 4
+  gpu_memory_utilization: 0.85
+
+profiling:
+  enabled: true
+  pynvml_interval_ms: 75
+  nsys: auto              # auto | off
+
+cpu_simulation:           # used by scripts/run_cpu_simulation.py (no-GPU fallback)
+  single_step_trials: 200000
+  sequence_trials: 150000
+  sequence_vocab: 6
+  sequence_len: 4
+  acceptance_prompts_per_category: 10
+  acceptance_trials: 3
+  acceptance_new_tokens: 64
+  kv_prompt_len: 64
+  kv_new_tokens: 128
